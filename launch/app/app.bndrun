@@ -71,7 +71,29 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.eclipse.osgitech.rest.servlet.whiteboard',\
 	bnd.identity;id='org.eclipse.osgitech.rest.sse',\
 	bnd.identity;id='org.ops4j.pax.web.pax-web-extender-whiteboard',\
-	bnd.identity;id='org.openhab.core.io.jetty.compression'
+	bnd.identity;id='org.openhab.core.io.jetty.compression',\
+	bnd.identity;id='org.openhab.transform.basicprofiles',\
+	bnd.identity;id='org.openhab.transform.exec',\
+	bnd.identity;id='org.openhab.transform.map',\
+	bnd.identity;id='org.openhab.transform.regex',\
+	bnd.identity;id='org.openhab.transform.scale',\
+	bnd.identity;id='org.openhab.transform.xpath',\
+	bnd.identity;id='org.openhab.transform.xslt',\
+	bnd.identity;id='org.openhab.core.io.rest.transform',\
+	bnd.identity;id='org.openhab.core.transform',\
+	bnd.identity;id='org.openhab.core.io.rest.audio',\
+	bnd.identity;id='org.openhab.core.io.rest',\
+	bnd.identity;id='org.openhab.core.io.rest.core',\
+	bnd.identity;id='org.openhab.core.io.rest.log',\
+	bnd.identity;id='org.openhab.core.io.rest.mdns',\
+	bnd.identity;id='org.openhab.core.io.rest.sse',\
+	bnd.identity;id='org.openhab.core.io.rest.voice',\
+	bnd.identity;id='org.openhab.automation.jrubyscripting',\
+	bnd.identity;id='org.openhab.automation.groovyscripting',\
+	bnd.identity;id='org.openhab.binding.unifiprotect',\
+	bnd.identity;id='org.openhab.binding.shelly',\
+	bnd.identity;id='org.openhab.core.model.yaml',\
+	bnd.identity;id='org.openhab.automation.jythonscripting'
 
 -runfw: org.eclipse.osgi
 
