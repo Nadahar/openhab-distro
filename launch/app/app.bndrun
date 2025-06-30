@@ -90,7 +90,8 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.binding.unifiprotect',\
 	bnd.identity;id='org.openhab.binding.shelly',\
 	bnd.identity;id='org.openhab.core.model.yaml',\
-	bnd.identity;id='org.openhab.automation.jythonscripting'
+	bnd.identity;id='org.openhab.binding.unifi',\
+	bnd.identity;id='org.openhab.binding.milllan'
 
 -runfw: org.eclipse.osgi
 
@@ -132,6 +133,7 @@ feature.openhab-model-runtime-all: \
 
 -runvm: \
 	-Djdk.util.zip.disableZip64ExtraFieldValidation=true,\
+	-Djava.io.tmpdir=C:\\Program Files\\EclipseOpenHAB\\temp,\
 	--add-opens=java.base/java.io=ALL-UNNAMED,\
 	--add-opens=java.base/java.lang=ALL-UNNAMED,\
 	--add-opens=java.base/java.lang.reflect=ALL-UNNAMED,\
