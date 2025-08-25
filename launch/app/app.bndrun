@@ -94,7 +94,8 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.binding.shelly',\
 	bnd.identity;id='org.openhab.core.model.yaml',\
 	bnd.identity;id='org.openhab.binding.unifi',\
-	bnd.identity;id='org.openhab.binding.milllan'
+	bnd.identity;id='org.openhab.binding.milllan',\
+	bnd.identity;id='org.openhab.binding.exec'
 
 -runfw: org.eclipse.osgi
 
