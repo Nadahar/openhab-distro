@@ -91,7 +91,8 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.binding.shelly',\
 	bnd.identity;id='org.openhab.core.model.yaml',\
 	bnd.identity;id='org.openhab.binding.unifi',\
-	bnd.identity;id='org.openhab.binding.milllan'
+	bnd.identity;id='org.openhab.binding.milllan',\
+	bnd.identity;id='org.openhab.binding.exec'
 
 -runfw: org.eclipse.osgi
 
@@ -158,7 +159,6 @@ feature.openhab-model-runtime-all: \
 	com.google.guava;version='[33.6.0,33.6.1)',\
 	com.google.guava.failureaccess;version='[1.0.3,1.0.4)',\
 	com.google.inject;version='[7.0.0,7.0.1)',\
-	com.sun.jna;version='[5.18.1,5.18.2)',\
 	com.sun.xml.bind.jaxb-osgi;version='[2.3.9,2.3.10)',\
 	io.github.classgraph.classgraph;version='[4.8.184,4.8.185)',\
 	io.methvin.directory-watcher;version='[0.19.1,0.19.2)',\
