@@ -90,9 +90,24 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.binding.unifiprotect',\
 	bnd.identity;id='org.openhab.binding.shelly',\
 	bnd.identity;id='org.openhab.core.model.yaml',\
-	bnd.identity;id='org.openhab.binding.unifi',\
 	bnd.identity;id='org.openhab.binding.milllan',\
-	bnd.identity;id='org.openhab.binding.exec'
+	bnd.identity;id='org.openhab.binding.exec',\
+	bnd.identity;id='org.openhab.binding.astro',\
+	bnd.identity;id='org.openhab.binding.chromecast',\
+	bnd.identity;id='org.openhab.core.config.discovery.addon.usb',\
+	bnd.identity;id='org.openhab.core.config.discovery.usbserial',\
+	bnd.identity;id='org.openhab.core.config.discovery',\
+	bnd.identity;id='org.openhab.core.config.discovery.addon',\
+	bnd.identity;id='org.openhab.core.config.discovery.usbserial.windowsregistry',\
+	bnd.identity;id='org.openhab.binding.upnpcontrol',\
+	bnd.identity;id='org.openhab.core.config.discovery.addon.upnp',\
+	bnd.identity;id='org.openhab.core.config.discovery.upnp',\
+	bnd.identity;id='org.openhab.core.io.transport.upnp',\
+	bnd.identity;id='org.jupnp',\
+	bnd.identity;id='org.openhab.binding.onkyo',\
+	bnd.identity;id='org.openhab.binding.zwave',\
+	bnd.identity;id='org.openhab.io.thingtypes',\
+	bnd.identity;id='org.openhab.core.automation.module.script.providersupport'
 
 -runfw: org.eclipse.osgi
 
@@ -245,7 +260,6 @@ feature.openhab-model-runtime-all: \
 	org.ops4j.pax.web.pax-web-runtime;version='[8.0.35,8.0.36)',\
 	org.ops4j.pax.web.pax-web-spi;version='[8.0.35,8.0.36)',\
 	org.ops4j.pax.web.pax-web-tomcat-common;version='[8.0.35,8.0.36)',\
-	org.osgi.service.cm;version='[1.6.1,1.6.2)',\
 	org.osgi.service.component;version='[1.5.1,1.5.2)',\
 	org.osgi.service.component.annotations;version='[1.5.1,1.5.2)',\
 	org.osgi.service.event;version='[1.4.1,1.4.2)',\
