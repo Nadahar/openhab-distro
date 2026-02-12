@@ -110,7 +110,8 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.binding.onkyo',\
 	bnd.identity;id='org.openhab.binding.zwave',\
 	bnd.identity;id='org.openhab.io.thingtypes',\
-	bnd.identity;id='org.openhab.core.automation.module.script.providersupport'
+	bnd.identity;id='org.openhab.core.automation.module.script.providersupport',\
+	bnd.identity;id='org.openhab.binding.energidataservice'
 
 -runfw: org.eclipse.osgi
 
