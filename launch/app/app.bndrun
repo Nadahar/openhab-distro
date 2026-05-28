@@ -85,10 +85,10 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.core.io.rest.mdns',\
 	bnd.identity;id='org.openhab.core.io.rest.sse',\
 	bnd.identity;id='org.openhab.core.io.rest.voice',\
-	bnd.identity;id='org.openhab.automation.jrubyscripting',\
 	bnd.identity;id='org.openhab.automation.groovyscripting',\
 	bnd.identity;id='org.openhab.binding.unifiprotect',\
 	bnd.identity;id='org.openhab.binding.shelly',\
+	bnd.identity;id='org.openhab.binding.enocean',\
 	bnd.identity;id='org.openhab.core.model.yaml',\
 	bnd.identity;id='org.openhab.binding.milllan',\
 	bnd.identity;id='org.openhab.binding.exec',\
@@ -108,7 +108,12 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.binding.zwave',\
 	bnd.identity;id='org.openhab.io.thingtypes',\
 	bnd.identity;id='org.openhab.core.automation.module.script.providersupport',\
-	bnd.identity;id='org.openhab.binding.energidataservice'
+	bnd.identity;id='org.openhab.binding.energidataservice',\
+	bnd.identity;id='org.openhab.core.model.sitemap',\
+	bnd.identity;id='org.openhab.core.sitemap',\
+	bnd.identity;id='org.openhab.core.ephemeris',\
+	bnd.identity;id='org.openhab.core.semantics'
+	
 
 -runfw: org.eclipse.osgi
 
@@ -150,7 +155,7 @@ feature.openhab-model-runtime-all: \
 
 -runvm: \
 	-Djdk.util.zip.disableZip64ExtraFieldValidation=true,\
-	-Djava.io.tmpdir=C:\\Program Files\\EclipseOpenHAB\\temp,\
+	-Djava.io.tmpdir=C:\\temp\\EclipseOpenHAB,\
 	--add-opens=java.base/java.io=ALL-UNNAMED,\
 	--add-opens=java.base/java.lang=ALL-UNNAMED,\
 	--add-opens=java.base/java.lang.reflect=ALL-UNNAMED,\
