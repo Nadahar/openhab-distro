@@ -44,12 +44,21 @@ feature.openhab-model-runtime-all: \
 	bnd.identity;id='org.openhab.core.model.sitemap.runtime',\
 	bnd.identity;id='org.openhab.core.model.thing.runtime'
 
+feature.graalvm-core: bnd.identity;id='org.graalvm.polyglot.polyglot',bnd.identity;id='org.graalvm.regex.regex',bnd.identity;id='org.graalvm.sdk.collections',bnd.identity;id='org.graalvm.sdk.jniutils',bnd.identity;id='org.graalvm.sdk.nativeimage',bnd.identity;id='org.graalvm.sdk.word',bnd.identity;id='org.graalvm.shadowed.icu4j',bnd.identity;id='org.graalvm.shadowed.json',bnd.identity;id='org.graalvm.shadowed.xz',bnd.identity;id='org.graalvm.tools.chromeinspector-tool',bnd.identity;id='org.graalvm.tools.profiler-tool',bnd.identity;id='org.graalvm.truffle.truffle-api',bnd.identity;id='org.graalvm.truffle.truffle-compiler',bnd.identity;id='org.graalvm.truffle.truffle-runtime'
+
+feature.jsscripting: bnd.identity;id='org.openhab.automation.jsscripting',bnd.identity;id='org.graalvm.js.js-language',bnd.identity;id='org.graalvm.js.js-scriptengine'
+
+feature.pythonscripting: bnd.identity;id='org.openhab.automation.pythonscripting',bnd.identity;id='org.graalvm.python.python-language',bnd.identity;id='org.graalvm.python.python-resources',bnd.identity;id='org.graalvm.llvm.llvm-api',bnd.identity;id='org.graalvm.truffle.truffle-nfi',bnd.identity;id='org.graalvm.truffle.truffle-nfi-libffi'
+
 -runrequires: \
 	bnd.identity;id='org.eclipse.equinox.metatype',\
 	${feature.logging},\
 	${feature.debug},\
 	${feature.openhab-base},\
 	${feature.openhab-model-runtime-all},\
+	${feature.graalvm-core},\
+	${feature.jsscripting},\
+	${feature.pythonscripting},\
 	bnd.identity;id='org.openhab.core.addon.eclipse',\
 	bnd.identity;id='org.openhab.core.addon.marketplace',\
 	bnd.identity;id='org.openhab.core.automation',\
@@ -134,7 +143,7 @@ feature.openhab-model-runtime-all: \
 
 -runproperties: \
 	felix.cm.dir=${.}/runtime/userdata/config,\
-	org.osgi.framework.bootdelegation="sun.misc",\
+	org.osgi.framework.bootdelegation=*,\
 	org.osgi.service.http.port=8080,\
 	osgi.console=,\
 	osgi.console.enable.builtin=false,\
@@ -143,7 +152,9 @@ feature.openhab-model-runtime-all: \
 	openhab.runtime=${.}/runtime/runtime,\
 	openhab.conf=${.}/runtime/conf,\
 	openhab.userdata=${.}/runtime/userdata,\
-	openhab.logdir=${.}/runtime/userdata/logs
+	openhab.logdir=${.}/runtime/userdata/logs,\
+	org.osgi.framework.system.packages.extra=jdk.internal.access,\
+	equinox.osgi.unnamed.modules=true
 
 # org.ops4j.pax.web.pax-web-compatibility-servlet must not be blacklisted: it provides the osgi.contract=JakartaServlet
 # capability in version 5.0 (required by org.eclipse.osgitech.rest) and 6.1 (required by pax-web-runtime).
@@ -164,6 +175,7 @@ feature.openhab-model-runtime-all: \
 -runvm: \
 	-Djdk.util.zip.disableZip64ExtraFieldValidation=true,\
 	-Djava.io.tmpdir=C:\\temp\\EclipseOpenHAB,\
+	-Dpolyglotimpl.DisableClassPathIsolation=true,\
 	--add-opens=java.base/java.io=ALL-UNNAMED,\
 	--add-opens=java.base/java.lang=ALL-UNNAMED,\
 	--add-opens=java.base/java.lang.reflect=ALL-UNNAMED,\
@@ -176,7 +188,29 @@ feature.openhab-model-runtime-all: \
 	--add-opens=java.desktop/java.awt.font=ALL-UNNAMED,\
 	--add-opens=java.naming/javax.naming.spi=ALL-UNNAMED,\
 	--add-opens=java.rmi/sun.rmi.transport.tcp=ALL-UNNAMED,\
+	--add-exports=java.base/jdk.internal.access=ALL-UNNAMED,\
+	--add-opens=java.base/jdk.internal.access=ALL-UNNAMED,\
+	--add-opens=java.base/sun.misc=ALL-UNNAMED,\
+	--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED,\
+	--add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED,\
+	--add-opens=jdk.unsupported/sun.misc=ALL-UNNAMED,\
 	--enable-native-access=ALL-UNNAMED
+
+-runbootdelegation: \
+	jdk.internal.access.*,\
+	jdk.internal.access
+
+-runsystempackages: \
+	jdk.internal.access,\
+	org.graalvm.polyglot,\
+	org.graalvm.polyglot.proxy,\
+	org.graalvm.polyglot.io,\
+	org.graalvm.polyglot.management,\
+	sun.misc;from="jdk.unsupported"
+
+-runsystemcapabilities: \
+	osgi.serviceloader;osgi.serviceloader="org.graalvm.polyglot.impl.LanguageProvider",\
+	osgi.serviceloader;osgi.serviceloader="org.graalvm.polyglot.spi.PolyglotEngineProvider"
 
 #
 # done
