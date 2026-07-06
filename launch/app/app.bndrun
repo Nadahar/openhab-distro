@@ -58,7 +58,6 @@ feature.pythonscripting: bnd.identity;id='org.openhab.automation.pythonscripting
 	${feature.openhab-model-runtime-all},\
 	${feature.graalvm-core},\
 	${feature.jsscripting},\
-	${feature.pythonscripting},\
 	bnd.identity;id='org.openhab.core.addon.eclipse',\
 	bnd.identity;id='org.openhab.core.addon.marketplace',\
 	bnd.identity;id='org.openhab.core.automation',\
