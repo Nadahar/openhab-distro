@@ -123,8 +123,9 @@ feature.pythonscripting: bnd.identity;id='org.openhab.automation.pythonscripting
 	bnd.identity;id='org.openhab.core.model.sitemap',\
 	bnd.identity;id='org.openhab.core.sitemap',\
 	bnd.identity;id='org.openhab.core.ephemeris',\
-	bnd.identity;id='org.openhab.core.semantics'
-	
+	bnd.identity;id='org.openhab.core.semantics',\
+	bnd.identity;id='org.openhab.binding.ecobee',\
+	bnd.identity;id='org.openhab.binding.ntfy'
 
 -runfw: org.eclipse.osgi
 
@@ -201,10 +202,6 @@ feature.pythonscripting: bnd.identity;id='org.openhab.automation.pythonscripting
 
 -runsystempackages: \
 	jdk.internal.access,\
-	org.graalvm.polyglot,\
-	org.graalvm.polyglot.proxy,\
-	org.graalvm.polyglot.io,\
-	org.graalvm.polyglot.management,\
 	sun.misc;from="jdk.unsupported"
 
 -runsystemcapabilities: \
